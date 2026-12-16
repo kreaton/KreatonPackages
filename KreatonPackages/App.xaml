@@ -1,0 +1,23 @@
+<Application x:Class="KreatonPackages.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="System"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- The store page's colours. These are the light ones; App.xaml.cs swaps in the dark ones when Windows is dark. -->
+        <SolidColorBrush x:Key="StoreBg" Color="#FFF8EE"/>
+        <SolidColorBrush x:Key="StoreDots" Color="#F3E3C9"/>
+        <SolidColorBrush x:Key="StoreSurface" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="StoreInk" Color="#2B2340"/>
+        <SolidColorBrush x:Key="StoreInkSoft" Color="#625A78"/>
+        <SolidColorBrush x:Key="StoreLine" Color="#EADFCD"/>
+        <SolidColorBrush x:Key="StoreTagBg" Color="#F6EFE3"/>
+        <Color x:Key="StoreShadowColor">#2B2340</Color>
+        <!-- The masthead is the same dark band in both modes -->
+        <SolidColorBrush x:Key="StoreGold" Color="#C9A227"/>
+        <SolidColorBrush x:Key="MastText" Color="#C3CBD8"/>
+        <FontFamily x:Key="SerifFont">Source Serif 4, Georgia, Cambria</FontFamily>
+        <FontFamily x:Key="RoundFont">Fredoka, Segoe UI Variable Display, Segoe UI</FontFamily>
+        <FontFamily x:Key="BodyFont">Nunito, Segoe UI Variable Text, Segoe UI</FontFamily>
+    </Application.Resources>
+</Application>

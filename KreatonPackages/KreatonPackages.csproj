@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>KreatonPackages</RootNamespace>
+    <AssemblyName>KreatonPackages</AssemblyName>
+    <Product>Kreaton Packages</Product>
+    <AssemblyTitle>Kreaton Packages</AssemblyTitle>
+    <Description>A small personal store for Kreaton's Windows apps: install, update, launch and uninstall each one.</Description>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Velopack's Program.Main replaces the generated WPF entry point -->
+    <StartupObject>KreatonPackages.Program</StartupObject>
+    <!-- The Fluent theme (Application.ThemeMode) is still marked experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="KreatonPackages.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Keep this version in step with the vpk tool in .github/workflows/release.yml. -->
+    <PackageReference Include="Velopack" Version="1.3.39-g8d2844f" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WPF projects leave these out of ImplicitUsings -->
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\kreatonpackages.png" />
+    <Resource Include="Assets\bmc-button.png" />
+    <None Include="..\LICENSE;..\THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

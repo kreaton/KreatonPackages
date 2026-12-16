@@ -1,0 +1,42 @@
+<Window x:Class="KreatonPackages.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About Kreaton Packages" Icon="/Assets/app.ico" Width="460" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="24,22,24,20">
+        <DockPanel>
+            <Image Source="/Assets/kreatonpackages.png" Width="64" Height="64" Margin="0,0,16,0"
+                   RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Top"/>
+            <StackPanel>
+                <TextBlock Text="Kreaton Packages" FontSize="20" FontWeight="SemiBold"/>
+                <TextBlock x:Name="VersionText" Margin="0,2,0,0" FontSize="12" Opacity="0.7"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,10,0,0" FontSize="13"
+                           Text="A small personal store for Kreaton's Windows apps: install, update, launch and uninstall each one."/>
+            </StackPanel>
+        </DockPanel>
+
+        <TextBlock Margin="0,18,0,0" FontSize="13" TextWrapping="Wrap">
+            <Hyperlink x:Name="RepoLink" RequestNavigate="Link_RequestNavigate">Source code and releases on GitHub</Hyperlink>
+            <LineBreak/>
+            <Hyperlink x:Name="StoreLink" RequestNavigate="Link_RequestNavigate">The store page</Hyperlink>
+            <LineBreak/>
+            <Hyperlink x:Name="LicenseLink" RequestNavigate="Link_RequestNavigate">MIT License</Hyperlink>
+            <Run Text="  ·  "/>
+            <Hyperlink x:Name="NoticesLink" RequestNavigate="Link_RequestNavigate">Third-party notices</Hyperlink>
+        </TextBlock>
+
+        <TextBlock Margin="0,14,0,0" FontSize="12" Opacity="0.7" TextWrapping="Wrap">
+            Uses <Hyperlink NavigateUri="https://github.com/velopack/velopack" RequestNavigate="Link_RequestNavigate">Velopack</Hyperlink> (MIT)
+            to install and update itself. New versions download in the background and install when you close the app.
+        </TextBlock>
+
+        <DockPanel Margin="0,20,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Click="Coffee_Click" Padding="0" BorderThickness="0" Background="Transparent"
+                    Cursor="Hand" ToolTip="Buy me a coffee">
+                <Image Source="/Assets/bmc-button.png" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Button>
+            <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" MinWidth="80" Margin="8,0,0,0" Click="Close_Click"/>
+            <Button x:Name="UpdateButton" DockPanel.Dock="Right" Content="Check for updates" Click="CheckForUpdates_Click"/>
+        </DockPanel>
+    </StackPanel>
+</Window>
