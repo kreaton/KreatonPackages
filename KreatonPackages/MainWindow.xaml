@@ -5,7 +5,12 @@
         Title="Kreaton Packages" Icon="/Assets/app.ico" Width="1160" Height="800" MinWidth="560" MinHeight="460"
         Background="{DynamicResource StoreBg}" Foreground="{DynamicResource StoreInk}"
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="12.5"
-        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" Closing="Window_Closing">
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" Closing="Window_Closing"
+        StateChanged="Window_StateChanged">
+    <!-- No Windows title bar (as in MD LightView): the masthead moves the window and holds the window buttons. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="69" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="B2V"/>
@@ -224,9 +229,57 @@
                 </Trigger>
             </DataTemplate.Triggers>
         </DataTemplate>
+
+        <SolidColorBrush x:Key="TitleHover" Color="#26FFFFFF" />
+        <SolidColorBrush x:Key="TitlePressed" Color="#40FFFFFF" />
+        <!-- Minimize, maximize and close: full height, like Windows' own -->
+        <Style x:Key="CaptionButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Width" Value="46" />
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{StaticResource TitleHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{StaticResource TitlePressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="#E81123" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="#F1707A" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
-    <Grid>
+    <Grid x:Name="WindowRoot">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -243,18 +296,28 @@
                     <GradientStop Color="#10192B" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
+            <Grid>
             <DockPanel Margin="24,14,24,13">
                 <TextBlock x:Name="FactsText" DockPanel.Dock="Right" VerticalAlignment="Bottom" Foreground="{StaticResource MastText}"
                            FontSize="12" Margin="16,0,0,3"/>
                 <Image DockPanel.Dock="Left" Source="/Assets/kreatonpackages.png" Width="46" Height="46" Margin="0,0,12,0"
                        VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
                 <StackPanel>
-                    <TextBlock x:Name="KickerText" Text="KREATON · WINDOWS APPLICATIONS" FontSize="10.5" FontWeight="SemiBold"
+                    <TextBlock x:Name="KickerText" Text="KREATON PACKAGES" FontSize="10.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource StoreGold}" Margin="0,0,0,3"/>
                     <TextBlock x:Name="TitleText" Text="Windows Applications" FontFamily="{StaticResource SerifFont}"
                                FontSize="24" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
             </DockPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Height="32">
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize_Click"
+                        ToolTip="Minimize" AutomationProperties.Name="Minimize"/>
+                <Button x:Name="MaximizeButton" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="Maximize_Click"
+                        ToolTip="Maximize" AutomationProperties.Name="Maximize"/>
+                <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="CloseWindow_Click"
+                        ToolTip="Close" AutomationProperties.Name="Close"/>
+            </StackPanel>
+            </Grid>
         </Border>
 
         <!-- Command bar -->

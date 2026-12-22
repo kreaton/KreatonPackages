@@ -339,6 +339,38 @@ public partial class MainWindow : Window
             : "Nothing here.";
     }
 
+    // ------------------------------------------------------------------ title bar
+
+    void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    void Maximize_Click(object sender, RoutedEventArgs e) =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    void CloseWindow_Click(object sender, RoutedEventArgs e) => Close();
+
+    /// <summary>A maximized window reaches past the screen by its resize border; pull the content back inside.</summary>
+    void Window_StateChanged(object? sender, EventArgs e)
+    {
+        bool maximized = WindowState == WindowState.Maximized;
+        var border = SystemParameters.WindowResizeBorderThickness;
+        WindowRoot.Margin = maximized
+            ? new Thickness(border.Left + 4, border.Top + 4, border.Right + 4, border.Bottom + 4)
+            : new Thickness(0);
+        MaximizeButton.Content = maximized ? "\uE923" : "\uE922";
+        string name = maximized ? "Restore" : "Maximize";
+        MaximizeButton.ToolTip = name;
+        System.Windows.Automation.AutomationProperties.SetName(MaximizeButton, name);
+    }
+
+    /// <summary>The app was started again: show this window instead, as large as it was before it was minimized.</summary>
+    public void BringToFront()
+    {
+        if (WindowState == WindowState.Minimized) SystemCommands.RestoreWindow(this);
+        Activate();
+        Topmost = true;
+        Topmost = false;
+    }
+
     // ------------------------------------------------------------------ misc
 
     void SetStatus(string text) => StatusText.Text = text;

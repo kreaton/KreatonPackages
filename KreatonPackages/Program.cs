@@ -11,9 +11,19 @@ internal static class Program
         // and may exit the process. Don't swallow exceptions here.
         VelopackApp.Build().Run();
 
-        var app = new App();
-        app.InitializeComponent();
-        app.Run();
+        using (var instance = new SingleInstance())
+        {
+            if (!instance.IsFirst)
+            {
+                instance.ActivateFirst();
+                return;
+            }
+
+            var app = new App();
+            app.InitializeComponent();
+            instance.Listen(() => app.Dispatcher.BeginInvoke(() => (app.MainWindow as MainWindow)?.BringToFront()));
+            app.Run();
+        }
 
         // A new version that finished downloading while the app ran is installed now that it has closed.
         BackgroundUpdate.ApplyOnExit();
