@@ -25,6 +25,8 @@ The installer isn't code-signed and not many people have downloaded it yet, so e
 
 The [illustrated install guide](https://kreaton.github.io/WindowsApps/#install) shows each step, and also covers [other blockers](https://kreaton.github.io/WindowsApps/#blocked) such as Smart App Control, antivirus and work PCs.
 
+**You only need to install it once: the app updates itself.** It checks for a newer version each time it starts, downloads it in the background and installs it when you close the app.
+
 The apps you install from inside Kreaton Packages don't get those warnings: the app downloads them itself, so they never pass through the browser. If you remove Kreaton Packages, the apps you installed with it stay installed.
 
 ## What it does
