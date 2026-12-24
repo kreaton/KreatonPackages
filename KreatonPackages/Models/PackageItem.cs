@@ -134,7 +134,7 @@ public sealed class PackageItem : INotifyPropertyChanged
 
     public bool ShowInstall => State == CheckState.Ready && HasPackage && Installed == null;
     public bool ShowUpdate => UpdateAvailable;
-    /// <summary>The card for Kreaton Packages itself: it is already running, and updates itself (BackgroundUpdate).</summary>
+    /// <summary>The card for Kreaton Packages itself: it is already running, and updates itself (Updater).</summary>
     public bool IsSelf => string.Equals(Repo, BuildInfo.RepoName, StringComparison.OrdinalIgnoreCase);
     public bool ShowUninstall => Installed != null && !IsSelf;
     public bool ShowLaunch => !IsSelf && (Installed is { Kind: InstallKind.Velopack or InstallKind.Portable } or { LaunchExe: not null });

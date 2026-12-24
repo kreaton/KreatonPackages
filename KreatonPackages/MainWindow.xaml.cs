@@ -137,7 +137,7 @@ public partial class MainWindow : Window
                 await RunOperation(it, () => _installer.InstallAsync(it), "install");
                 break;
             case PrimaryAction.Update when it.IsSelf:
-                await BackgroundUpdate.CheckNowAsync(this);   // Velopack updates the running app and restarts it
+                await Updater.CheckNowAsync(this);   // closes the app, and Velopack updates and restarts it
                 break;
             case PrimaryAction.Update:
                 await RunOperation(it, () => _installer.InstallAsync(it), "update");

@@ -29,7 +29,7 @@ public partial class AboutWindow : Window
     async void CheckForUpdates_Click(object sender, RoutedEventArgs e)
     {
         UpdateButton.IsEnabled = false;
-        try { await BackgroundUpdate.CheckNowAsync(this); }
+        try { await Updater.CheckNowAsync(this); }
         finally { UpdateButton.IsEnabled = true; }
     }
 

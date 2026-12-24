@@ -19,7 +19,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
         ApplyStoreColors();
-        BackgroundUpdate.Start();
+        Updater.Start(BuildInfo.RepoUrl);
         SystemEvents.UserPreferenceChanged += (_, args) =>
         {
             if (args.Category == UserPreferenceCategory.General) Dispatcher.Invoke(ApplyStoreColors);

@@ -9,7 +9,10 @@ internal static class Program
     {
         // Must be the first thing to run: handles Velopack's install/update/uninstall hooks
         // and may exit the process. Don't swallow exceptions here.
-        VelopackApp.Build().Run();
+        // It installs an update that was downloaded earlier, but not while another copy is open: that would close it.
+        VelopackApp.Build()
+            .SetAutoApplyOnStartup(!Updater.IsAnotherCopyRunning())
+            .Run();
 
         using (var instance = new SingleInstance())
         {
@@ -26,6 +29,6 @@ internal static class Program
         }
 
         // A new version that finished downloading while the app ran is installed now that it has closed.
-        BackgroundUpdate.ApplyOnExit();
+        Updater.InstallOnExit();
     }
 }
