@@ -45,7 +45,7 @@ public partial class MainWindow : Window
         ApplySort();
 
         InputBindings.Add(new KeyBinding(new RelayCommand(() => { SearchBox.Focus(); SearchBox.SelectAll(); }), Key.F, ModifierKeys.Control));
-        InputBindings.Add(new KeyBinding(new RelayCommand(async () => await LoadAsync()), Key.F5, ModifierKeys.None));
+        InputBindings.Add(new KeyBinding(new RelayCommand(async () => await RefreshAsync()), Key.F5, ModifierKeys.None));
         InputBindings.Add(new KeyBinding(new RelayCommand(() => About_Click(this, new RoutedEventArgs())), Key.F1, ModifierKeys.None));
         SearchBox.KeyDown += (_, e) => { if (e.Key == Key.Escape) SearchBox.Clear(); };
     }
@@ -54,11 +54,24 @@ public partial class MainWindow : Window
 
     async void Window_Loaded(object sender, RoutedEventArgs e) => await LoadAsync();
 
-    async void Refresh_Click(object sender, RoutedEventArgs e) => await LoadAsync();
+    async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();
 
-    async Task LoadAsync()
+    /// <summary>Fetches the list again and explains what that does: it doesn't look for new releases on GitHub.</summary>
+    async Task RefreshAsync()
     {
-        if (_loading) return;
+        if (!await LoadAsync()) return;
+        string rebuilt = _generated is { } g ? $" It was rebuilt on {g.LocalDateTime:d MMM yyyy} at {g.LocalDateTime:HH:mm}." : "";
+        MessageBox.Show(this,
+            $"The list of apps was fetched again.{rebuilt}\n\n" +
+            "Refresh doesn't look for new releases itself. The list is rebuilt on GitHub every 6 hours, so an app released since then isn't shown yet.\n\n" +
+            "Most of the apps also look for their own updates when you start them.",
+            "Refresh", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    /// <summary>Returns true if the list was fetched, false if that failed, was cancelled or the saved list is shown instead.</summary>
+    async Task<bool> LoadAsync()
+    {
+        if (_loading) return false;
         _loading = true;
         RefreshButton.IsEnabled = false;
         _loadCts?.Cancel();
@@ -74,15 +87,15 @@ public partial class MainWindow : Window
             {
                 result = await _manifest.LoadAsync(_settings.ManifestUrl, ct);
             }
-            catch (OperationCanceledException) { return; }
+            catch (OperationCanceledException) { return false; }
             catch (Exception ex)
             {
                 SetStatus("Could not load the list of apps: " + ex.Message);
-                return;
+                return false;
             }
             Catalog catalog;
             try { catalog = await catalogTask; }
-            catch (OperationCanceledException) { return; }
+            catch (OperationCanceledException) { return false; }
             catch (Exception) { catalog = Catalog.Empty; }
 
             if (catalog.Header is { } h)
@@ -116,6 +129,7 @@ public partial class MainWindow : Window
             if (result.Warning != null) notes.Add(result.Warning);
             if (catalog.Entries.Count == 0) notes.Add("the store page couldn't be read, so the cards are plain");
             SetStatus($"{shown} app{(shown == 1 ? "" : "s")} available" + (notes.Count > 0 ? " – " + string.Join("; ", notes) : ""));
+            return !result.FromCache;
         }
         finally
         {
@@ -327,7 +341,7 @@ public partial class MainWindow : Window
         var facts = new List<string> { $"{listed.Count} programs", $"{installed} installed" };
         if (updates > 0) facts.Add(updates == 1 ? "1 update waiting" : $"{updates} updates waiting");
         FactsText.Text = string.Join("  ·  ", facts);
-        ManifestText.Text = _generated is { } g ? $"List updated {g.LocalDateTime:d MMM yyyy HH:mm}" : "";
+        RebuiltText.Text = _generated is { } g ? $"App list rebuilt {g.LocalDateTime:d MMM yyyy HH:mm}" : "";
 
         bool none = _view.IsEmpty && _items.Count > 0;
         EmptyText.Visibility = none ? Visibility.Visible : Visibility.Collapsed;

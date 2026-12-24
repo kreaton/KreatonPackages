@@ -10,7 +10,7 @@ public sealed record Manifest(string Owner, DateTimeOffset? Generated, List<Mani
 public sealed record ManifestResult(Manifest Manifest, bool FromCache, string? Warning);
 
 /// <summary>
-/// Reads packages.json (generated daily by a GitHub Action) from a plain URL, e.g. raw.githubusercontent.com.
+/// Reads packages.json (rebuilt every 6 hours by a GitHub Action) from a plain URL, e.g. raw.githubusercontent.com.
 /// One small request, no API, no rate limit. Falls back to the last downloaded copy when offline.
 /// </summary>
 public sealed class ManifestService : IDisposable
@@ -45,7 +45,7 @@ public sealed class ManifestService : IDisposable
 
             if (resp.StatusCode == HttpStatusCode.NotFound)
                 throw new InvalidOperationException(
-                    "packages.json was not found at that address. Check the URL in Settings, and that the daily workflow has run once.");
+                    "packages.json was not found at that address. Check the URL in Settings, and that the workflow that writes it has run once.");
 
             resp.EnsureSuccessStatusCode();
             var body = await resp.Content.ReadAsStringAsync(ct).ConfigureAwait(false);

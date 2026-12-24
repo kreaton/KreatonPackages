@@ -12,7 +12,7 @@
         <TextBlock Text="Package list (packages.json) address" FontWeight="SemiBold"/>
         <TextBox x:Name="UrlBox" Margin="0,4,0,4" Padding="4"/>
         <TextBlock TextWrapping="Wrap" Opacity="0.65" FontSize="12" Margin="0,0,0,18"
-                   Text="A JSON file that a GitHub Action regenerates every day from your latest releases. The app only downloads this one small file – no GitHub API, no rate limit."/>
+                   Text="A JSON file that a GitHub Action rebuilds every 6 hours from your latest releases. The app only downloads this one small file – no GitHub API, no rate limit."/>
 
         <CheckBox x:Name="ShowAllBox" Content="Also show programs without a Windows package" Margin="0,0,0,22"/>
 

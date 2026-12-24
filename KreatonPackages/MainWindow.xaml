@@ -342,12 +342,15 @@
                         <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Margin="0,2,0,1"/>
                     </Button>
                 </StackPanel>
-                <Grid Width="280" HorizontalAlignment="Left">
+                <Grid DockPanel.Dock="Left" Width="280">
                     <TextBox x:Name="SearchBox" FontSize="12.5" MinHeight="27" TextChanged="SearchBox_TextChanged"
                              ToolTip="Search names, descriptions and tags (Ctrl+F, Esc clears)"/>
                     <TextBlock x:Name="SearchHint" Text="Search the apps" IsHitTestVisible="False" Margin="11,0,0,0"
                                VerticalAlignment="Center" Foreground="{DynamicResource StoreInkSoft}"/>
                 </Grid>
+                <TextBlock x:Name="RebuiltText" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource StoreInk}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="16,0,16,0"
+                           ToolTip="The list of apps is rebuilt on GitHub every 6 hours. Apps released since then aren't shown yet."/>
             </DockPanel>
         </Border>
 
@@ -424,12 +427,8 @@
         <!-- Status line -->
         <Border Grid.Row="3" Background="{DynamicResource StoreSurface}" BorderBrush="{DynamicResource StoreLine}"
                 BorderThickness="0,1,0,0" Padding="24,5">
-            <DockPanel>
-                <TextBlock x:Name="ManifestText" DockPanel.Dock="Right" Foreground="{DynamicResource StoreInkSoft}" FontSize="12"
-                           Margin="16,0,0,0"/>
-                <TextBlock x:Name="StatusText" Foreground="{DynamicResource StoreInkSoft}" FontSize="12"
-                           TextTrimming="CharacterEllipsis"/>
-            </DockPanel>
+            <TextBlock x:Name="StatusText" Foreground="{DynamicResource StoreInkSoft}" FontSize="12"
+                       TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </Window>
