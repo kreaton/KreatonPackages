@@ -10,7 +10,7 @@ public sealed record Manifest(string Owner, DateTimeOffset? Generated, List<Mani
 public sealed record ManifestResult(Manifest Manifest, bool FromCache, string? Warning);
 
 /// <summary>
-/// Reads packages.json (rebuilt every 6 hours by a GitHub Action) from a plain URL, e.g. raw.githubusercontent.com.
+/// Reads packages.json (rebuilt four times a day by a GitHub Action) from a plain URL, e.g. raw.githubusercontent.com.
 /// One small request, no API, no rate limit. Falls back to the last downloaded copy when offline.
 /// </summary>
 public sealed class ManifestService : IDisposable

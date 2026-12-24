@@ -64,7 +64,7 @@ The apps you install from inside Kreaton Packages don't get those warnings: the 
   | portable `*.zip` | unpacked into `%LOCALAPPDATA%\KreatonPackages\apps` | the folder is deleted |
 
 - Installed apps are found in `%LOCALAPPDATA%\<app>` (Velopack) and in Windows' list of installed programs, so apps you installed some other way show as installed too.
-- The list of apps is one small file, `packages.json`, from [kreaton/WindowsApps](https://github.com/kreaton/WindowsApps). It is rebuilt there every 6 hours from the latest release of every public kreaton repository, so the app needs no GitHub login and never hits GitHub's rate limit. **Refresh** only fetches that file again, so an app released since the last rebuild isn't shown yet; the time of that rebuild is shown next to the buttons at the top. The store page and `packages.json` addresses can be changed in **Settings**.
+- The list of apps is one small file, `packages.json`, from [kreaton/WindowsApps](https://github.com/kreaton/WindowsApps). It is rebuilt there at about 0:00, 6:00, 12:00 and 18:00 CET/CEST, from the latest release of every public kreaton repository, so the app needs no GitHub login and never hits GitHub's rate limit. **Refresh** only fetches that file again, so an app released since the last rebuild isn't shown yet; the time of that rebuild is shown next to the buttons at the top. The store page and `packages.json` addresses can be changed in **Settings**.
 - Settings and the cached list, page and icons are kept in `%LOCALAPPDATA%\KreatonPackages`.
 - The version is shown in **About**, with the build time and commit.
 
@@ -92,7 +92,7 @@ The app is built with WPF on .NET 10, with the Fluent theme. It installs and upd
 | `KreatonPackages.Tests` | xUnit tests: version comparison, reading the store page |
 | `tools/IconMaker` | Draws the icon, a bookcase, into `Assets/app.ico`, `kreatonpackages.png` (176 px, the store page's size) and `icon-512.png`: `dotnet run --project tools/IconMaker -- KreatonPackages` |
 
-The job that writes `packages.json` every 6 hours (`tools/generate-packages.mjs` and `.github/workflows/packages-manifest.yml`) lives in [kreaton/WindowsApps](https://github.com/kreaton/WindowsApps), next to the store page. GitHub pauses scheduled workflows in a repository with no activity for 60 days; switch it on again under **Actions** if that happens.
+The job that writes `packages.json` four times a day (`tools/generate-packages.mjs` and `.github/workflows/packages-manifest.yml`) lives in [kreaton/WindowsApps](https://github.com/kreaton/WindowsApps), next to the store page. GitHub pauses scheduled workflows in a repository with no activity for 60 days; switch it on again under **Actions** if that happens.
 
 To rebuild the list right away, for example after releasing several apps, run this once their release builds have finished (it needs the [GitHub CLI](https://cli.github.com), signed in with write access to that repository):
 

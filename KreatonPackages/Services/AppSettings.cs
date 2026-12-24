@@ -7,7 +7,7 @@ public sealed class AppSettings
     public const string DefaultManifestUrl = "https://raw.githubusercontent.com/kreaton/WindowsApps/main/packages.json";
     public const string DefaultCatalogUrl = "https://kreaton.github.io/WindowsApps/";
 
-    /// <summary>Where packages.json lives; a GitHub Action rebuilds it every 6 hours.</summary>
+    /// <summary>Where packages.json lives; a GitHub Action rebuilds it four times a day.</summary>
     public string ManifestUrl { get; set; } = DefaultManifestUrl;
     /// <summary>The store web page whose app cards (icons, taglines, colours) the app shows.</summary>
     public string CatalogUrl { get; set; } = DefaultCatalogUrl;

@@ -60,11 +60,11 @@ public partial class MainWindow : Window
     async Task RefreshAsync()
     {
         if (!await LoadAsync()) return;
-        string rebuilt = _generated is { } g ? $" It was rebuilt on {g.LocalDateTime:d MMM yyyy} at {g.LocalDateTime:HH:mm}." : "";
+        string rebuilt = _generated is { } g ? $" It was last rebuilt on {g.LocalDateTime:d MMM yyyy} at {g.LocalDateTime:HH:mm}." : "";
         MessageBox.Show(this,
             $"The list of apps was fetched again.{rebuilt}\n\n" +
-            "Refresh doesn't look for new releases itself. The list is rebuilt on GitHub every 6 hours, so an app released since then isn't shown yet.\n\n" +
-            "Most of the apps also look for their own updates when you start them.",
+            "Refresh doesn't look for new releases itself. The list is rebuilt by an administrator, or automatically at about 0:00, 6:00, 12:00 and 18:00 CET/CEST. Apps released after rebuild of the list aren't shown.\n\n" +
+            "All the apps update themselves either on load or on exit.",
             "Refresh", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 

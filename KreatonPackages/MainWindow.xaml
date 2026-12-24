@@ -350,7 +350,7 @@
                 </Grid>
                 <TextBlock x:Name="RebuiltText" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource StoreInk}"
                            HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="16,0,16,0"
-                           ToolTip="The list of apps is rebuilt on GitHub every 6 hours. Apps released since then aren't shown yet."/>
+                           ToolTip="The list of apps is rebuilt at about 0:00, 6:00, 12:00 and 18:00 CET/CEST. Apps released after rebuild of the list aren't shown."/>
             </DockPanel>
         </Border>
 
