@@ -63,7 +63,7 @@ public partial class MainWindow : Window
         string rebuilt = _generated is { } g ? $" It was last rebuilt on {g.LocalDateTime:d MMM yyyy} at {g.LocalDateTime:HH:mm}." : "";
         MessageBox.Show(this,
             $"The list of apps was fetched again.{rebuilt}\n\n" +
-            "Refresh doesn't look for new releases itself. The list is rebuilt by an administrator, or automatically at about 0:00, 6:00, 12:00 and 18:00 CET/CEST. Apps released after rebuild of the list aren't shown.\n\n" +
+            "Refresh doesn't look for new releases itself. The list is rebuilt by an administrator, or automatically at about 0:00, 6:00, 12:00 and 18:00 CET/CEST. Check later for app versions released after the last rebuild of the list.\n\n" +
             "All the apps update themselves either on load or on exit.",
             "Refresh", MessageBoxButton.OK, MessageBoxImage.Information);
     }
